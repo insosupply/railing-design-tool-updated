@@ -1,0 +1,26 @@
+.delete-button {
+  position: absolute;
+  background: #ff4444;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 0;
+  z-index: 1000;
+}
+
+.delete-button:hover {
+  background: #ff0000;
+}
+
+body {
+  height: 100%;
+  width: 100%;
+}

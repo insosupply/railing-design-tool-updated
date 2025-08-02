@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/konva@9.2.0/konva.min.js"></script>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Railing Takeoff</title>
+  <link href="style.css" rel="stylesheet" type="text/css" />
+  <style>
+    body { font-family: sans-serif; margin: 15px; }
+    label { margin-right: 5px; }
+    select, button, input { margin-right: 15px; margin-bottom: 10px; padding: 5px; }
+    button { cursor: pointer; }
+    #container { border: 1px solid #ccc; width: 100vw; height: 75vh; margin-top: 10px; background-color: #f0f0f0; /* Optional: background */ }
+    #bomOutput { margin-top: 15px; white-space: pre-wrap; font-family: monospace; background-color: #f9f9f9; padding: 10px; border: 1px solid #eee; }
+    /* Style for stair inputs div */
+    #stairInputDiv {
+        display: none; /* Hidden by default */
+        margin-top: 15px;
+        padding: 15px;
+        border: 1px solid #ddd;
+        background-color: #f9f9f9;
+        border-radius: 5px;
+    }
+    #stairInputDiv h4 { margin-top: 0; }
+    #stairInputDiv div { margin-bottom: 10px; } /* Spacing between input rows */
+    #stairInputDiv label { display: inline-block; min-width: 110px; } /* Align labels */
+    #stairInputDiv input[type=number],
+    #stairInputDiv select { /* Target select too */
+         width: 80px; /* Adjust width as needed */
+         margin-right: 10px;
+    }
+    #stairInputDiv button { margin-top: 10px; }
+
+  </style>
+</head>
+
+<body>
+  <h1>Railing Takeoff</h1>
+
+  <div style="margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #eee;">
+    <label for="series">Series:</label>
+    <select id="series">
+      <option value="chesapeake">Chesapeake</option>
+      <option value="american" selected>American</option>
+      <option value="outlook">Outlook</option>
+    </select>
+
+    <label for="postSize">Post Size:</label>
+    <select id="postSize">
+      <option value="2-1/2" selected>2-1/2"</option>
+      <option value="3-1/4">3-1/4"</option>
+    </select>
+
+    <label for="infill">Infill:</label>
+    <select id="infill">
+      <option value="vertical-cable" selected>Vertical Cable</option>
+      <option value="rod-rail">Rod Rail</option>
+      <option value="square-baluster">Square Baluster</option>
+    </select>
+
+    <label for="height">Height:</label>
+    <select id="height">
+      <option value="36" selected>36"</option>
+      <option value="42">42"</option>
+    </select>
+  </div>
+
+  <div>
+      <button id="bomButton">Generate BOM</button>
+      <button id="addStairsButton">Add Stairs</button>
+      <button id="resetButton" style="margin-left: 30px; background-color: #fdd; color: #333;">Reset Layout</button>
+  </div>
+
+
+  <div id="stairInputDiv">
+    <h4>Stair Parameters</h4>
+    <div>
+      <label for="stairRise">Rise (in):</label>
+      <input type="number" id="stairRise" value="7" step="0.1" min="0">
+      <label for="stairRun">Run (in):</label>
+      <input type="number" id="stairRun" value="11" step="0.1" min="0">
+    </div>
+    <div>
+      <label for="stairQuantity">Number of Steps:</label>
+      <input type="number" id="stairQuantity" value="10" step="1" min="1">
+      <label for="stairWidth">Width (in):</label>
+      <input type="number" id="stairWidth" value="36" step="1" min="1">
+    </div>
+    <div>
+      <label for="stairDirection">Direction:</label>
+      <select id="stairDirection" name="stairDirection">
+        <option value="up" selected>Up (Away from deck)</option>
+        <option value="down">Down (Towards deck)</option>
+      </select>
+    </div>
+    <button id="placeStairsButton">Place Stairs on Layout</button>
+    <button id="cancelStairsButton">Cancel</button>
+  </div>
+
+  <div id="container"></div>
+
+  <pre id="bomOutput"></pre>
+
+  <script type="module" src="main.js"></script>
+
+</body>
+</html>
